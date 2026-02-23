@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Kit Order Calculator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666;
+            font-weight: 500;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; 
+            font-size: 1rem;
+        }
+        input[type="number"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .results {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .result-value {
+            font-weight: bold;
+            color: #007bff;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .copy-btn {
+            background-color: #28a745;
+            margin-top: 1.5rem;
+        }
+        .copy-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>School Kit Calculator</h2>
+    
+    <div class="input-group">
+        <label for="grade5">Number of Grade 5 Students</label>
+        <input type="number" id="grade5" placeholder="0" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="grade6">Number of Grade 6 Students</label>
+        <input type="number" id="grade6" placeholder="0" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="grade7">Number of Grade 7 Students</label>
+        <input type="number" id="grade7" placeholder="0" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="grade8">Number of Grade 8 Students</label>
+        <input type="number" id="grade8" placeholder="0" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="grade9">Number of Grade 9 Students</label>
+        <input type="number" id="grade9" placeholder="0" min="0">
+    </div>
+
+    <button onclick="calculate()">Calculate Orders</button>
+
+    <div class="results" id="results" style="display:none;">
+        <div class="result-item">
+            <span>Li Ion Batteries:</span>
+            <span class="result-value" id="res-li-ion">0</span>
+        </div>
+        <div class="result-item">
+            <span>PS2 Remotes:</span>
+            <span class="result-value" id="res-remotes">0</span>
+        </div>
+        <div class="result-item">
+            <span>Li Ion Chargers:</span>
+            <span class="result-value" id="res-chargers">0</span>
+        </div>
+        <div class="result-item">
+            <span>AAA Batteries:</span>
+            <span class="result-value" id="res-aaa">0</span>
+        </div>
+        <div class="result-item">
+            <span>Arduino Uno:</span>
+            <span class="result-value" id="res-arduino">0</span>
+        </div>
+        <div class="result-item">
+            <span>ESP32:</span>
+            <span class="result-value" id="res-esp32">0</span>
+        </div>
+
+        <button class="copy-btn" id="copyBtn" onclick="copyToClipboard()">Copy for Spreadsheet</button>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        // 1. Get Inputs
+        const g5 = parseInt(document.getElementById('grade5').value) || 0;
+        const g6 = parseInt(document.getElementById('grade6').value) || 0;
+        const g7 = parseInt(document.getElementById('grade7').value) || 0;
+        const g8 = parseInt(document.getElementById('grade8').value) || 0;
+        const g9 = parseInt(document.getElementById('grade9').value) || 0;
+        
+        // Calculations
+        const liIonBatteries = Math.max(g6, g7) * 2;
+        const remotes = Math.ceil(g7 / 3);
+        const chargers = Math.ceil(liIonBatteries / 20);
+        const aaaBatteries = remotes * 2;
+        const arduino = Math.ceil((g5 + g6 + g7) / 3);
+        const esp32 = Math.ceil((g8 + g9) / 3);
+
+        // Update UI
+        document.getElementById('res-li-ion').textContent = liIonBatteries;
+        document.getElementById('res-remotes').textContent = remotes;
+        document.getElementById('res-chargers').textContent = chargers;
+        document.getElementById('res-aaa').textContent = aaaBatteries;
+        document.getElementById('res-arduino').textContent = arduino;
+        document.getElementById('res-esp32').textContent = esp32;
+
+        // Reset the copy button text if it was previously clicked
+        document.getElementById('copyBtn').textContent = "Copy for Spreadsheet";
+
+        // Show results
+        document.getElementById('results').style.display = 'block';
+    }
+
+    function copyToClipboard() {
+        // Grab the calculated values
+        const liIonBatteries = document.getElementById('res-li-ion').textContent;
+        const remotes = document.getElementById('res-remotes').textContent;
+        const chargers = document.getElementById('res-chargers').textContent;
+        const aaaBatteries = document.getElementById('res-aaa').textContent;
+        const arduino = document.getElementById('res-arduino').textContent;
+        const esp32 = document.getElementById('res-esp32').textContent;
+
+        // Format for spreadsheet: Item [Tab] Quantity [Newline]
+        // \t creates the tab (which puts it in the next column)
+        // \n creates a new line (which puts it in the next row)
+        const spreadsheetData = 
+            `Li Ion Batteries\t${liIonBatteries}\n` +
+            `PS2 Remotes\t${remotes}\n` +
+            `Li Ion Chargers\t${chargers}\n` +
+            `AAA Batteries\t${aaaBatteries}\n` +
+            `Arduino Uno\t${arduino}\n` +
+            `ESP32\t${esp32}`;
+
+        // Copy to the system clipboard
+        navigator.clipboard.writeText(spreadsheetData).then(() => {
+            // Change button text to show success
+            const copyBtn = document.getElementById('copyBtn');
+            copyBtn.textContent = "Copied! You can now paste";
+            
+            // Revert button text after 3 seconds
+            setTimeout(() => {
+                copyBtn.textContent = "Copy for Spreadsheet";
+            }, 3000);
+        }).catch(err => {
+            alert('Failed to copy. Your browser might block this feature.');
+        });
+    }
+</script>
+
+</body>
+</html>
